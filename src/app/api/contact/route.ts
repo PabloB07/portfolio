@@ -1,6 +1,14 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Lazily created so the module can be imported at build time without a key.
+let resendClient: Resend | null = null;
+
+const getResend = () => {
+  if (!resendClient) {
+    resendClient = new Resend(process.env.RESEND_API_KEY);
+  }
+  return resendClient;
+};
 
 export async function POST(request: Request) {
   try {
@@ -9,6 +17,8 @@ export async function POST(request: Request) {
     if (!name || !email || !subject || !message) {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });
     }
+
+    const resend = getResend();
 
     await resend.emails.send({
       from: 'onboarding@resend.dev',

@@ -1,117 +1,78 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Heart, Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { personalInfo } from '../../data/portfolio';
+import { Button } from '../ui/button';
+import { Separator } from '../ui/separator';
 
 const Footer: React.FC = () => {
   const { tString } = useLanguage();
 
+  const links = [
+    { href: '#home', label: tString('nav.home') },
+    { href: '#about', label: tString('nav.about') },
+    { href: '#projects', label: tString('nav.projects') },
+    { href: '#contact', label: tString('nav.contact') },
+  ];
+
   return (
-    <footer className="bg-surface border-t border-subtle">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">PB</span>
-              </div>
-              <span className="font-bold text-xl text-ink">
-                Pablo Blanco Navarro
-              </span>
-            </div>
-            <p className="text-ink-muted">
-              Game Developer especializado en crear experiencias digitales 
-              excepcionales con tecnologías modernas.
+    <footer className="border-t border-border">
+      <div className="container-page py-10">
+        <div className="grid gap-8 md:grid-cols-3">
+          <div>
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-bold">
+              PB
+            </span>
+            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
+              Desarrollador especializado en crear experiencias digitales excepcionales
+              con tecnologías modernas.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="font-semibold font-dev text-ink">
-              Enlaces rápidos
-            </h3>
-            <div className="space-y-2">
-              {[
-                { href: '#home', label: tString('nav.home') },
-                { href: '#about', label: tString('nav.about') },
-                { href: '#projects', label: tString('nav.projects') },
-                { href: '#contact', label: tString('nav.contact') },
-              ].map((link) => (
-                <motion.button
-                  key={link.href}
-                  whileHover={{ x: 5 }}
-                  onClick={() => document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' })}
-                  className="block text-ink-muted hover:text-primary-500 transition-colors duration-200"
-                >
-                  {link.label}
-                </motion.button>
-              ))}
-            </div>
-          </div>
+          <nav className="grid gap-2 text-sm">
+            {links.map((link) => (
+              <button
+                key={link.href}
+                onClick={() =>
+                  document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="justify-self-start text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </button>
+            ))}
+          </nav>
 
-          {/* Contact & Social */}
-          <div className="space-y-4">
-            <h3 className="font-semibold font-dev text-ink">
-              Conectemos
-            </h3>
-            <div className="space-y-3">
-              <p className="text-ink-muted">
-                {personalInfo.email}
-              </p>
-              <p className="text-ink-muted">
-                {personalInfo.location}
-              </p>
-              
-              <div className="flex space-x-4 pt-2">
-                <motion.a
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 bg-elevated text-ink-muted rounded-lg hover:bg-primary-500 hover:text-white transition-all duration-300"
-                >
-                  <Github size={20} />
-                </motion.a>
-                
-                <motion.a
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 bg-elevated text-ink-muted rounded-lg hover:bg-primary-500 hover:text-white transition-all duration-300"
-                >
-                  <Linkedin size={20} />
-                </motion.a>
-                
-                <motion.a
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  href={`mailto:${personalInfo.email}`}
-                  className="p-2 bg-elevated text-ink-muted rounded-lg hover:bg-primary-500 hover:text-white transition-all duration-300"
-                >
-                  <Mail size={20} />
-                </motion.a>
-              </div>
+          <div className="space-y-3 text-sm">
+            <p className="text-muted-foreground">{personalInfo.email}</p>
+            <p className="text-muted-foreground">{personalInfo.location}</p>
+            <div className="flex gap-2 pt-2">
+              <Button variant="ghost" size="icon" asChild>
+                <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <Github className="h-4 w-4" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <Linkedin className="h-4 w-4" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href={`mailto:${personalInfo.email}`} aria-label="Email">
+                  <Mail className="h-4 w-4" />
+                </a>
+              </Button>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-subtle mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-ink-muted text-sm flex items-center">
-            © 2026 Pablo Blanco Navarro. {tString('footer.rights')}.
+        <Separator className="my-8" />
+
+        <div className="flex flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
+          <p>© 2026 Pablo Blanco Navarro. {tString('footer.rights')}.</p>
+          <p>
+            {tString('footer.madeWith')} <span aria-hidden>♥</span> {tString('footer.and')} Pablo Blanco Navarro
           </p>
-          
-          <motion.p 
-            className="text-ink-muted text-sm flex items-center space-x-1 mt-4 md:mt-0"
-          >
-            <span>{tString('footer.madeWith')}</span>
-            <span className="text-danger-500">
-              <Heart size={16} fill="currentColor" />
-            </span>
-            <span>{tString('footer.and')} Pablo Blanco Navarro</span>
-          </motion.p>
         </div>
       </div>
     </footer>

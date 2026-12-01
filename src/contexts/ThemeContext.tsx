@@ -1,12 +1,10 @@
-"use client";
+'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { Theme, PaletteId, PALETTES } from '../types';
+import React, { createContext, useContext } from 'react';
+import { Theme } from '../types';
 
 interface ThemeContextType {
   theme: Theme;
-  toggleTheme: () => void;
-  setPalette: (palette: PaletteId) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -19,51 +17,15 @@ export const useTheme = () => {
   return context;
 };
 
-export const PALETTE_IDS = PALETTES.map(p => p.id);
-
-interface ThemeProviderProps {
-  children: React.ReactNode;
-}
-
-export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>({ mode: 'dark', palette: 'cyber' });
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    // Light theme disabled: always dark
-    const savedPalette = localStorage.getItem('theme-palette');
-    const palette = PALETTE_IDS.includes(savedPalette as PaletteId) ? savedPalette as PaletteId : 'cyber';
-    
-    setTheme({ mode: 'dark', palette });
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-
-    const root = window.document.documentElement;
-    if (theme.mode === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    root.dataset.theme = theme.mode;
-    root.dataset.palette = theme.palette;
-
-    localStorage.setItem('theme', theme.mode);
-    localStorage.setItem('theme-palette', theme.palette);
-  }, [theme, mounted]);
-
-  const toggleTheme = () => {
-    // Light theme disabled: no-op
-  };
-
-  const setPalette = (palette: PaletteId) => {
-    setTheme(prev => ({ ...prev, palette }));
-  };
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  // The site ships dark-only. The `dark` class is set on <html>
+  // from the server (layout.tsx), so there is no theme switching.
+  const theme: Theme = { mode: 'dark' };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setPalette }}>
+    <ThemeContext.Provider value={{ theme }}>
       {children}
     </ThemeContext.Provider>
   );

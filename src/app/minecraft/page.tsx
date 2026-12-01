@@ -1,10 +1,12 @@
 'use client'
 
 import React from 'react'
+import { ExternalLink } from 'lucide-react'
 import Navigation from '../../components/common/Navigation'
 import Footer from '../../components/common/Footer'
-import { motion } from 'framer-motion'
 import { useLanguage } from '../../contexts/LanguageContext'
+import { Card, CardContent } from '../../components/ui/card'
+import { Button } from '../../components/ui/button'
 
 const technologies = [
   { name: 'Java', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg' },
@@ -16,105 +18,72 @@ const technologies = [
 
 export default function MinecraftPage() {
   const { t } = useLanguage()
-  
-  return (
-    <div className="relative min-h-screen bg-base text-ink overflow-x-hidden">
 
+  const projects = [
+    {
+      url: 'https://townyfaith.vercel.app/',
+      name: t('minecraft.projects.townyFaith'),
+    },
+    {
+      url: 'https://hytalechile.vercel.app/',
+      name: t('minecraft.projects.hytaleChile'),
+    },
+  ]
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <main className="px-6 py-16 md:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="max-w-5xl mx-auto text-center"
-        >
-          <h1 className="text-3xl md:text-5xl font-bold font-dev text-ink">
+
+      <main className="section">
+        <div className="container-page">
+          <p className="eyebrow mb-2">Minecraft</p>
+          <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
             {t('minecraft.title')}
           </h1>
-          <p className="mt-4 text-ink-muted">
-            {t('minecraft.description')}
-          </p>
-        </motion.div>
+          <p className="mb-12 max-w-2xl text-muted-foreground">{t('minecraft.description')}</p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          className="mt-12 max-w-5xl mx-auto"
-        >
-          <h2 className="text-2xl font-bold font-dev text-ink mb-6 text-center">
-            {t('minecraft.technologies')}
-          </h2>
-          <div className="flex flex-wrap justify-center gap-6">
-            {technologies.map((tech, index) => (
-              <motion.div
-                key={tech.name}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-                className="card-press flex flex-col items-center p-4 h-full"
-              >
-                <img 
-                  src={tech.icon} 
-                  alt={tech.name}
-                  className="h-10 w-auto object-contain mb-2"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-                <span className="text-sm font-medium text-ink-muted">
-                  {tech.name}
-                </span>
-              </motion.div>
+          <h2 className="mb-6 text-xl font-semibold">{t('minecraft.technologies')}</h2>
+          <div className="mb-16 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+            {technologies.map((tech) => (
+              <Card key={tech.name} className="hover:border-primary/50 transition-colors">
+                <CardContent className="flex flex-col items-center p-4 text-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    className="mb-2 h-10 w-auto object-contain"
+                    onError={(e) => {
+                      ;(e.target as HTMLImageElement).style.display = 'none'
+                    }}
+                  />
+                  <span className="text-sm text-muted-foreground">{tech.name}</span>
+                </CardContent>
+              </Card>
             ))}
           </div>
-        </motion.div>
 
-        <div className="mt-16 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-          <motion.a
-            href="https://townyfaith.vercel.app/"
-            target="_blank"
-            rel="noreferrer"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="card-press p-6 text-left group"
-          >
-            <h2 className="text-2xl font-semibold font-dev text-ink">
-              {t('minecraft.projects.townyFaith')}
-            </h2>
-            <p className="mt-2 text-ink-muted break-all">
-              https://townyfaith.vercel.app/
-            </p>
-            <span className="mt-4 inline-flex items-center text-sm font-semibold text-primary-500 dark:text-primary-400 group-hover:text-primary-600">
-              {t('minecraft.projects.visit')}
-            </span>
-          </motion.a>
-
-          <motion.a
-            href="https://hytalechile.vercel.app/"
-            target="_blank"
-            rel="noreferrer"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="card-press p-6 text-left group"
-          >
-            <h2 className="text-2xl font-semibold font-dev text-ink">
-              {t('minecraft.projects.hytaleChile')}
-            </h2>
-            <p className="mt-2 text-ink-muted break-all">
-              https://hytalechile.vercel.app/
-            </p>
-            <span className="mt-4 inline-flex items-center text-sm font-semibold text-primary-500 dark:text-primary-400 group-hover:text-primary-600">
-              {t('minecraft.projects.visit')}
-            </span>
-          </motion.a>
+          <div className="grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <Card key={project.url} className="transition-colors hover:border-primary/50">
+                <CardContent className="flex flex-col gap-4 p-6">
+                  <div>
+                    <h3 className="mb-1 text-xl font-semibold">{project.name}</h3>
+                    <p className="break-all text-sm text-muted-foreground">{project.url}</p>
+                  </div>
+                  <Button className="mt-auto self-start" variant="outline" asChild>
+                    <a href={project.url} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="h-4 w-4" />
+                      {t('minecraft.projects.visit')}
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </main>
+
       <Footer />
     </div>
   )
 }
-
-

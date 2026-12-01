@@ -1,21 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-
 import { useLanguage } from '../../contexts/LanguageContext';
-
+import { Button } from '../ui/button';
+import { cn } from '@/lib/utils';
 
 const Navigation: React.FC = () => {
+  const { currentLanguage, setLanguage, t, languages, tString } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showLanguages, setShowLanguages] = useState(false);
 
-  const { currentLanguage, setLanguage, t, languages } = useLanguage();
-
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -37,151 +32,118 @@ const Navigation: React.FC = () => {
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
-    if (href === '/') {
+    if (href.startsWith('#')) {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
       window.location.href = href;
-    } else if (href.startsWith('/')) {
-      window.location.href = href;
-    } else if (href.startsWith('#')) {
-      const element = document.querySelector(href);
-      element?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-surface border-b border-subtle shadow-sm'
-          : 'bg-transparent'
-      }`}
+    <header
+      className={cn(
+        'sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 transition-colors',
+        scrolled ? 'border-border' : 'border-transparent'
+      )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-2.5 cursor-pointer"
-            onClick={() => window.location.href = '/'}
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-500 text-white font-bold">
-              P
-            </span>
-            <span className="font-bold text-xl text-ink tracking-tight">
-              Pablo<span className="text-primary-500">.</span>
-            </span>
-          </motion.div>
+      <div className="container-page flex h-16 items-center justify-between">
+        <button
+          onClick={() => (window.location.href = '/')}
+          className="flex items-center gap-2 rounded-md px-2 py-1 text-left hover:opacity-90 transition-opacity"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-bold">
+            P
+          </span>
+          <span className="text-base font-bold tracking-tight">
+            Pablo<span className="text-primary">.</span>
+          </span>
+        </button>
 
-          <div className="hidden md:flex items-center gap-1 rounded-full px-2 py-1 bg-inset border border-subtle">
+        <nav className="hidden md:flex items-center gap-1">
+          {navItems.map((item) => (
+            <Button
+              key={item.href}
+              variant="ghost"
+              size="sm"
+              onClick={() => handleNavClick(item.href)}
+            >
+              {item.label}
+            </Button>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <div className="relative">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowLanguages(!showLanguages)}
+              aria-expanded={showLanguages}
+              className="min-w-[3.25rem]"
+            >
+              <span aria-hidden>{currentLanguage.flag}</span>
+              <span className="sr-only">{currentLanguage.name}</span>
+            </Button>
+
+            {showLanguages && (
+              <div className="absolute right-0 mt-2 w-40 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md z-50">
+                {languages.map((language) => (
+                  <button
+                    key={language.code}
+                    onClick={() => {
+                      setLanguage(language);
+                      setShowLanguages(false);
+                    }}
+                    className={cn(
+                      'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent',
+                      currentLanguage.code === language.code && 'bg-accent font-medium'
+                    )}
+                  >
+                    <span aria-hidden>{language.flag}</span>
+                    <span>{language.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-label="Menu"
+          >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              {isOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </Button>
+        </div>
+      </div>
+
+      {isOpen && (
+        <nav className="md:hidden border-t border-border bg-background">
+          <div className="container-page flex flex-col gap-1 py-3">
             {navItems.map((item) => (
-              <motion.button
+              <Button
                 key={item.href}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                variant="ghost"
+                size="sm"
+                className="justify-start"
                 onClick={() => handleNavClick(item.href)}
-                className="px-3 py-1.5 rounded-full text-ink-muted hover:text-primary-500 dark:hover:text-white hover:bg-primary-500/10 transition-colors duration-200 text-sm font-medium"
               >
                 {item.label}
-              </motion.button>
+              </Button>
             ))}
           </div>
-
-          <div className="flex items-center space-x-3">
-            <div className="relative">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setShowLanguages(!showLanguages)}
-                className="nav-icon-btn flex items-center gap-1.5 px-3 py-2"
-              >
-                <span className="text-base leading-none">{currentLanguage.flag}</span>
-                <svg className="w-4 h-4 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                </svg>
-              </motion.button>
-
-              <AnimatePresence>
-                {showLanguages && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="nav-dropdown absolute top-full right-0 mt-2 min-w-[160px]"
-                  >
-                    {languages.map((language) => (
-                      <button
-                        key={language.code}
-                        onClick={() => {
-                          setLanguage(language);
-                          setShowLanguages(false);
-                        }}
-                        className={`dropdown-item ${currentLanguage.code === language.code ? 'dropdown-item-active' : ''}`}
-                      >
-                        <span>{language.flag}</span>
-                        <span className="text-sm">{language.name}</span>
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-
-
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setIsOpen(!isOpen)}
-              className="nav-icon-btn md:hidden p-2.5"
-            >
-              {isOpen ? (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
-            </motion.button>
-          </div>
-        </div>
-
-        <AnimatePresence>
-          {isOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setIsOpen(false)}
-                className="fixed inset-0 bg-black/50 z-[-1] md:hidden"
-              />
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="md:hidden bg-elevated border-t border-subtle relative rounded-b-2xl"
-              >
-                <div className="py-4 space-y-2">
-                  {navItems.map((item) => (
-                    <motion.button
-                      key={item.href}
-                      whileHover={{ x: 10 }}
-                      onClick={() => handleNavClick(item.href)}
-                      className="block w-full text-left px-4 py-3 mx-2 rounded-xl text-ink-muted hover:text-primary-500 dark:hover:text-white hover:bg-primary-500/10 transition-colors duration-200"
-                    >
-                      {item.icon && <item.icon className="w-4 h-4 inline-block mr-1" />}
-                      {item.label}
-                    </motion.button>
-                  ))}
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.nav>
+        </nav>
+      )}
+    </header>
   );
 };
 

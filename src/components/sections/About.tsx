@@ -1,165 +1,99 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { Rocket, Lightbulb, Settings, Laptop, Smile, Globe } from 'lucide-react';
+import { Card, CardContent } from '../ui/card';
+import { Badge } from '../ui/badge';
+import { Separator } from '../ui/separator';
 
 const technologies = [
-  { name: 'Ruby', color: '#CC342D', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/ruby/ruby-original.svg' },
-  { name: 'Ruby on Rails', color: '#CC0000', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/rails/rails-original-wordmark.svg' },
-  { name: 'Java', color: '#ED8B00', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg' },
-  { name: 'Next.js', name2: 'React', color: '#000000', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg', icon2: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg' },
-  { name: 'TypeScript', color: '#3178C6', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg' },
-  { name: 'PostgreSQL', color: '#336791', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg' },
-  { name: 'Supabase', color: '#3ECF8E', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/supabase/supabase-original.svg' },
-  { name: 'Tailwind CSS', color: '#06B6D4', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg' },
-  { name: 'Git', color: '#F05032', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg' },
-  { name: 'Docker', color: '#2496ED', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg' },
+  { name: 'Ruby', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/ruby/ruby-original.svg' },
+  { name: 'Ruby on Rails', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/rails/rails-original-wordmark.svg' },
+  { name: 'Java', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg' },
+  { name: 'Next.js', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg' },
+  { name: 'TypeScript', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg' },
+  { name: 'PostgreSQL', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg' },
+  { name: 'Supabase', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/supabase/supabase-original.svg' },
+  { name: 'Tailwind CSS', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg' },
+  { name: 'Git', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg' },
+  { name: 'Docker', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg' },
 ];
 
 const About: React.FC = () => {
-  const { t } = useLanguage();
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const { t, tString } = useLanguage();
+
+  const highlights = [
+    { icon: Rocket, title: tString('about.fastDelivery'), desc: tString('about.fastDeliveryDesc') },
+    { icon: Lightbulb, title: tString('about.innovativeSolutions'), desc: tString('about.innovativeSolutionsDesc') },
+  ];
+
+  const stats = [
+    { icon: Settings, value: '5+', label: 'Años de experiencia' },
+    { icon: Laptop, value: '20+', label: 'Proyectos completados' },
+    { icon: Smile, value: '15+', label: 'Clientes satisfechos' },
+    { icon: Globe, value: '4', label: 'Idiomas' },
+  ];
 
   return (
-    <section id="about" className="py-20 bg-transparent">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold font-dev text-ink mb-6">
-            {t('about.title')}
-          </h2>
-          <div className="section-divider" />
-        </motion.div>
+    <section id="about" className="section border-t border-border">
+      <div className="container-page">
+        <p className="eyebrow mb-2">{t('about.title')}</p>
+        <h2 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl">
+          {t('about.whyWorkWithMe')}
+        </h2>
 
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-center mb-12"
-          >
-            <p className="text-ink-muted text-lg leading-relaxed mb-6">
-              {t('about.description')}
-            </p>
-            <p className="text-ink-muted text-lg leading-relaxed mb-8">
-              {t('about.additionalText')}
-            </p>
-          </motion.div>
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div className="space-y-4 text-muted-foreground">
+            <p>{t('about.description')}</p>
+            <p>{t('about.additionalText')}</p>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="grid md:grid-cols-2 gap-8 mb-12"
-          >
-            <div className="card p-6 shadow-card ">
-              <Rocket
-                className="w-10 h-10 text-primary-500 mb-4"
-              />
-              <h3 className="text-xl font-bold font-dev text-ink mb-2">
-                {t('about.fastDelivery')}
-              </h3>
-              <p className="text-ink-muted text-sm">
-                {t('about.fastDeliveryDesc')}
-              </p>
-            </div>
-            
-            <div className="card p-6 shadow-card ">
-              <Lightbulb
-                className="w-10 h-10 text-primary-500 mb-4"
-              />
-              <h3 className="text-xl font-bold font-dev text-ink mb-2">
-                {t('about.innovativeSolutions')}
-              </h3>
-              <p className="text-ink-muted text-sm">
-                {t('about.innovativeSolutionsDesc')}
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-            <h3 className="text-2xl font-bold font-dev text-ink mb-6 text-center">
-              {t('about.technologies') || 'Tecnologías'}
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
-              {technologies.map((tech, index) => (
-                <motion.div
-                  key={tech.name}
-                  initial={{ opacity: 0 }}
-                  animate={inView ? { opacity: 1 } : {}}
-                  transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
-                  className="card-press flex flex-col items-center justify-center p-4 h-full"
-                >
-                  <div className="flex items-center justify-center mb-2 h-12">
-                    <img 
-                      src={tech.icon} 
-                      alt={tech.name}
-                      className="h-10 w-auto object-contain"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.display = 'none';
-                      }}
-                    />
-                    {tech.icon2 && (
-                      <img 
-                        src={tech.icon2} 
-                        alt={tech.name2}
-                        className="h-10 w-auto object-contain ml-1"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).style.display = 'none';
-                        }}
-                      />
-                    )}
-                  </div>
-                  <span className="text-sm font-medium text-ink-muted text-center">
-                    {tech.name}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 1.2 }}
-            className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
-          >
-            {([
-              { icon: Settings, value: '5+', label: 'Años de experiencia' },
-              { icon: Laptop, value: '20+', label: 'Proyectos completados' },
-              { icon: Smile, value: '15+', label: 'Clientes satisfechos' },
-              { icon: Globe, value: '4', label: 'Idiomas' },
-            ] as { icon: React.ComponentType<{ className?: string }>; value: string; label: string }[]).map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={inView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: 1.4 + index * 0.1 }}
-                className="card p-6 shadow-card text-center "
-              >
-                <stat.icon className="w-8 h-8 mx-auto text-primary-500 mb-2" />
-                <div className="text-2xl font-bold text-ink">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-ink-muted">
-                  {stat.label}
-                </div>
-              </motion.div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {highlights.map((item) => (
+              <Card key={item.title}>
+                <CardContent className="p-5">
+                  <item.icon className="mb-3 h-6 w-6 text-primary" />
+                  <h3 className="mb-1 font-semibold">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                </CardContent>
+              </Card>
             ))}
-          </motion.div>
+          </div>
+        </div>
+
+        <Separator className="my-12" />
+
+        <h3 className="mb-6 text-xl font-semibold">{t('about.technologies')}</h3>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+          {technologies.map((tech) => (
+            <Card key={tech.name} className="hover:border-primary/50 transition-colors">
+              <CardContent className="flex flex-col items-center justify-center p-4 text-center">
+                <div className="mb-2 flex h-12 items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    className="h-10 w-auto object-contain"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = 'none';
+                    }}
+                  />
+                </div>
+                <span className="text-sm font-medium text-muted-foreground">{tech.name}</span>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {stats.map((stat) => (
+            <Card key={stat.label}>
+              <CardContent className="p-6 text-center">
+                <stat.icon className="mx-auto mb-3 h-6 w-6 text-primary" />
+                <div className="text-2xl font-bold">{stat.value}</div>
+                <div className="mt-1 text-sm text-muted-foreground">{stat.label}</div>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
