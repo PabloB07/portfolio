@@ -12,7 +12,7 @@ const Experience: React.FC = () => {
     <section id="experience" className="section border-t border-border">
       <div className="container-page">
         <p className="eyebrow mb-2">{t('experience.title')}</p>
-        <h2 className="mb-10 text-3xl font-bold tracking-tight md:text-4xl">
+        <h2 className="mb-10 text-3xl font-medium md:text-4xl">
           {t('experience.title')}
         </h2>
 
@@ -32,8 +32,8 @@ const Experience: React.FC = () => {
                         )}
                       </span>
                       <div>
-                        <div className="font-semibold">{experience.company}</div>
-                        <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                        <div className="font-medium">{experience.company}</div>
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <Calendar className="h-3.5 w-3.5" />
                           {experience.period}
                         </div>
@@ -44,14 +44,14 @@ const Experience: React.FC = () => {
                     </Badge>
                   </div>
 
-                  <h3 className="mb-2 text-lg font-semibold">{experience.position}</h3>
+                  <h3 className="mb-2 text-lg font-medium">{experience.position}</h3>
                   <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
                     {experience.description}
                   </p>
 
                   <div className="space-y-2">
                     <h4 className="flex items-center text-sm font-medium">
-                      <Wrench className="mr-1.5 h-3.5 w-3.5" />
+                      <Wrench className="mr-2 h-3.5 w-3.5" />
                       {t('experience.technologies')}
                     </h4>
                     <div className="flex flex-wrap gap-2">

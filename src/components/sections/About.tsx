@@ -37,11 +37,11 @@ const About: React.FC = () => {
     <section id="about" className="section border-t border-border">
       <div className="container-page">
         <p className="eyebrow mb-2">{t('about.title')}</p>
-        <h2 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl">
+        <h2 className="mb-8 text-3xl font-medium md:text-4xl">
           {t('about.whyWorkWithMe')}
         </h2>
 
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <div className="space-y-4 text-muted-foreground">
             <p>{t('about.description')}</p>
             <p>{t('about.additionalText')}</p>
@@ -51,7 +51,7 @@ const About: React.FC = () => {
             {highlights.map((item) => (
               <Card key={item.title}>
                 <CardContent className="p-5">
-                  <item.icon className="mb-3 h-6 w-6 text-primary" />
+                  <item.icon className="mb-3 h-6 w-6" />
                   <h3 className="mb-1 font-semibold">{item.title}</h3>
                   <p className="text-sm text-muted-foreground">{item.desc}</p>
                 </CardContent>
@@ -88,8 +88,8 @@ const About: React.FC = () => {
           {stats.map((stat) => (
             <Card key={stat.label}>
               <CardContent className="p-6 text-center">
-                <stat.icon className="mx-auto mb-3 h-6 w-6 text-primary" />
-                <div className="text-2xl font-bold">{stat.value}</div>
+                <stat.icon className="mx-auto mb-3 h-6 w-6" />
+                <div className="text-2xl font-medium">{stat.value}</div>
                 <div className="mt-1 text-sm text-muted-foreground">{stat.label}</div>
               </CardContent>
             </Card>

@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '../ui/dialog';
-import type { Project } from '../../types';
+import type { Project } from '../..//types';
 
 const filters = [
   { key: 'all', labelKey: 'projects.filters.all' },
@@ -65,7 +65,7 @@ const Projects: React.FC = () => {
     <section id="projects" className="section border-t border-border">
       <div className="container-page">
         <p className="eyebrow mb-2">{tString('projects.title')}</p>
-        <h2 className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">
+        <h2 className="mb-8 text-3xl font-medium md:text-4xl">
           {tString('projects.subtitle')}
         </h2>
 
@@ -94,7 +94,7 @@ const Projects: React.FC = () => {
             {filteredProjects.map((project) => (
               <Card
                 key={project.id}
-                className="group flex h-full flex-col overflow-hidden transition-colors hover:border-primary/50"
+                className="group flex h-full flex-col overflow-hidden transition-colors hover:border-border/50"
               >
                 <div className="aspect-[16/9] overflow-hidden border-b border-border bg-muted">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

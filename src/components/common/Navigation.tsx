@@ -20,14 +20,18 @@ const Navigation: React.FC = () => {
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
+  const toSentenceCase = (str: string) => {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  };
+
   const navItems = [
-    { href: '/', label: t('nav.home') },
-    { href: '#about', label: t('nav.about') },
-    { href: '#projects', label: t('nav.projects') },
-    { href: '#experience', label: t('nav.experience') },
-    { href: '/minecraft', label: t('nav.minecraft') },
-    { href: '/portfolio-services', label: t('nav.services') },
-    { href: '#contact', label: t('nav.contact') },
+    { href: "/", label: toSentenceCase(tString("nav.home")) },
+    { href: "#about", label: toSentenceCase(tString("nav.about")) },
+    { href: "#projects", label: toSentenceCase(tString("nav.projects")) },
+    { href: "#experience", label: toSentenceCase(tString("nav.experience")) },
+    { href: "/minecraft", label: toSentenceCase(tString("nav.minecraft")) },
+    { href: "/portfolio-services", label: toSentenceCase(tString("nav.services")) },
+    { href: "#contact", label: toSentenceCase(tString("nav.contact")) },
   ];
 
   const handleNavClick = (href: string) => {
@@ -38,6 +42,7 @@ const Navigation: React.FC = () => {
       window.location.href = href;
     }
   };
+
 
   return (
     <header
@@ -54,7 +59,7 @@ const Navigation: React.FC = () => {
           <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-bold">
             P
           </span>
-          <span className="text-base font-bold tracking-tight">
+          <span className="text-base font-medium">
             Pablo<span className="text-primary">.</span>
           </span>
         </button>

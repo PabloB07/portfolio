@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { certificatesBase } from '../../data/portfolio';
@@ -13,7 +13,7 @@ const Certificates: React.FC = () => {
     <section id="certificates" className="section border-t border-border">
       <div className="container-page">
         <p className="eyebrow mb-2">{t('certificates.title')}</p>
-        <h2 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
+        <h2 className="mb-3 text-3xl font-medium md:text-4xl">
           {t('certificates.subtitle')}
         </h2>
         <p className="mb-10 max-w-2xl text-muted-foreground">
@@ -32,7 +32,7 @@ const Certificates: React.FC = () => {
                 />
               </div>
               <CardContent className="flex flex-1 flex-col p-5">
-                <h3 className="mb-3 line-clamp-2 font-semibold leading-tight">
+                <h3 className="mb-3 line-clamp-2 font-medium leading-tight">
                   {tString(`certificatesData.${cert.translationKey}.courseName`)}
                 </h3>
 

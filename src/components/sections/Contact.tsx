@@ -57,7 +57,7 @@ const Contact: React.FC = () => {
     <section id="contact" className="section border-t border-border">
       <div className="container-page">
         <p className="eyebrow mb-2">{t('contact.title')}</p>
-        <h2 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl">
+        <h2 className="mb-3 text-3xl font-medium md:text-4xl">
           {t('contact.subtitle')}
         </h2>
         <p className="mb-10 max-w-2xl text-muted-foreground">
